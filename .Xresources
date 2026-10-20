@@ -47,7 +47,7 @@ XTerm*pointerColor:             white
 XTerm*pointerColorBackground:   black
 XTerm*pointerShape:             left_ptr
 ! added by charles
-Xcursor.size: 48
+Xcursor.size: 64
 Xcursor.theme: Adwaita
 
 ! Window size and position (single source of truth now -- the old
