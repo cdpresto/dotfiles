@@ -1,16 +1,32 @@
 #!/bin/bash
 
+# Nautilus / GTK Icon Theme Switcher (only shows usable themes)
+
 ICON_DIRS=(
     /usr/share/icons
     "$HOME/.local/share/icons"
 )
 
-# Build sorted list of installed icon themes
-mapfile -t THEMES < <(
-    for dir in "${ICON_DIRS[@]}"; do
-        [ -d "$dir" ] && find "$dir" -mindepth 1 -maxdepth 1 -type d -printf '%f\n'
-    done | sort -u
-)
+# Build list of usable themes (must have index.theme)
+declare -a THEMES=()
+
+for dir in "${ICON_DIRS[@]}"; do
+    [ -d "$dir" ] || continue
+    for theme_dir in "$dir"/*/; do
+        theme=$(basename "$theme_dir")
+        if [ -f "$theme_dir/index.theme" ]; then
+            THEMES+=("$theme")
+        fi
+    done
+done
+
+# Remove duplicates and sort
+mapfile -t THEMES < <(printf "%s\n" "${THEMES[@]}" | sort -u)
+
+if [ ${#THEMES[@]} -eq 0 ]; then
+    echo "No usable icon themes found."
+    exit 1
+fi
 
 echo
 echo "Nautilus Icon Theme"
@@ -56,14 +72,24 @@ case "$size" in
         ;;
 esac
 
-mkdir -p "$HOME/.config/gtk-4.0"
+# === Apply settings ===
 
-cat > "$HOME/.config/gtk-4.0/settings.ini" <<SETTINGS
+# 1. Set the GNOME icon theme (most important)
+gsettings set org.gnome.desktop.interface icon-theme "$THEME"
+
+# 2. Write GTK 4 settings
+mkdir -p "$HOME/.config/gtk-4.0"
+cat > "$HOME/.config/gtk-4.0/settings.ini" <<EOF
 [Settings]
 gtk-font-name=Noto Sans 10
 gtk-icon-theme-name=$THEME
-SETTINGS
+EOF
 
+# 3. Keep GTK 3 in sync
+mkdir -p "$HOME/.config/gtk-3.0"
+ln -sf "$HOME/.config/gtk-4.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
+
+# 4. Set Nautilus zoom level
 gsettings set org.gnome.nautilus.icon-view default-zoom-level "$ZOOM"
 
 echo
