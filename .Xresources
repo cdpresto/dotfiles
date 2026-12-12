@@ -19,6 +19,8 @@ XTerm*faceName: DejaVu Sans Mono
 ! and if nothing prints, xterm is silently substituting a default font.
 ! Consider swapping to something confirmed installed, e.g.:
 !   XTerm*vt100.faceName: xft:DejaVu Sans Mono:size=14:antialias=true
+!   keep PRIMARY and clipboard in sync
+*selectToClipboard: true
 
 ! Color of UI Components
 XTerm*.SimpleMenu.background:   #ffffff
