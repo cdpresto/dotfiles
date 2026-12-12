@@ -495,8 +495,10 @@ XTermMidnight*faceSize:            24
 !       applications to differentiate it from Tab. You can remap it to some
 !       other harder-to-press keybinding here, I use it for Italics in
 !       wordperfect.
-XTerm*vt100.translations:   #override           \n\
+*vt100.translations:   #override           \n\
     Ctrl Shift <Key>F4:     string("\033[1;3S") \n\
   ! Ctrl <Btn4Up>:          larger-vt-font()    \n\
   ! Ctrl <Btn5Up>:          smaller-vt-font()   \n\
-    ^<Key>I:                string("\014")      \n
+    ^<Key>I:                string("\014")      \n\
+    Ctrl Shift <Key>C: copy-selection(CLIPBOARD) \n\
+    Ctrl Shift <Key>V: insert-selection(CLIPBOARD)
