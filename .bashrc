@@ -32,7 +32,9 @@ export HISTCONTROL=ignoreboth
 export PROMPT_COMMAND="history -a; history -c; history -r"
 HISTCONTROL=ignorespace:erasedups
 HISTTIMEFORMAT="%F %T  "
-EDITOR="/bin/vim"
+export EDITOR="/bin/vim"
+export SYSTEMD_EDITOR=vim
+export VISUAL=vim
 
 #added to change the colors
 export CLICOLOR=TRUE
