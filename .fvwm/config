@@ -837,6 +837,8 @@ AddToFunc StartFunction
 + I Exec exec /bin/google-chrome 2>/dev/null &									# Launch a file manager
 + I Exec exec /bin/system-config-printer-applet 2>/dev/null &                   # Launch a printer config app
 + I Exec exec mate-screenshot 2> /dev/null &									# Launch the screen capture
++ I Exec exec autocutsel -selection PRIMARY -fork                               # Synchronize PRIMARY to CLIPBOARD
++ I Exec exec autocutsel -selection CLIPBOARD -fork                             # And Vice Versa
 
 #keyboard shortcuts
 #
