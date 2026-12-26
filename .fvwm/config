@@ -823,22 +823,25 @@ AddToFunc StartFunction
 + I Module FvwmButtons FvwmClock
 #+ I Exec exec xrandr --output DisplayPort-1 --primary --mode 3840x2160 --left-of DisplayPort-2 --output DisplayPort-2 --mode 3840x2160 & 
 + I Exec exec $HOME/.local/bin/monitor-setup.sh
-+ I Exec exec xterm -bg '#000000' -fg '#00FF00' &                     			# Launch a terminal
-+ I Exec exec gkrellm 2> /dev/null &                     						# Launch a terminal
-+ I Exec exec xeyes -fg blue -outline green -render -distanc 2> /dev/null &     # Launch a terminal
-+ I Exec exec feh --bg-scale $HOME/DSC_6060.jpg &						        # Launch background
-+ I Exec exec firefox &                  										# Launch a firefox browser
-+ I Exec exec nm-applet &               										# Launch NetworkManager applet
-+ I Exec exec pasystray &              										    # Launch volume control applet
-+ I Exec exec dunst &              										        # Launch Notification applet
-+ I Exec exec solaar 2> /dev/null &											    # Needed for the mouse to work correctly
-+ I Exec exec /bin/msedge 2>/dev/null &								            # Launch the edge browser
-+ I Exec exec nautilus -w 2> /dev/null &										# Launch a file manager
-+ I Exec exec /bin/google-chrome 2>/dev/null &									# Launch a file manager
-+ I Exec exec /bin/system-config-printer-applet 2>/dev/null &                   # Launch a printer config app
-+ I Exec exec mate-screenshot 2> /dev/null &									# Launch the screen capture
-+ I Exec exec autocutsel -selection PRIMARY -fork                               # Synchronize PRIMARY to CLIPBOARD
-+ I Exec exec autocutsel -selection CLIPBOARD -fork                             # And Vice Versa
+
+#check these applications before restarting them. 
+# Applications: launch ONLY on initial FVWM startup
++ I Test (Init) Exec exec xterm -bg '#000000' -fg '#00FF00' &
++ I Test (Init) Exec exec gkrellm 2> /dev/null &
++ I Test (Init) Exec exec xeyes -fg blue -outline green -render -distance &
++ I Test (Init) Exec exec feh --bg-scale $HOME/DSC_6060.jpg &
++ I Test (Init) Exec exec firefox &
++ I Test (Init) Exec exec nm-applet &
++ I Test (Init) Exec exec pasystray &
++ I Test (Init) Exec exec dunst &
++ I Test (Init) Exec exec solaar 2> /dev/null &
++ I Test (Init) Exec exec /bin/msedge 2>/dev/null &
++ I Test (Init) Exec exec nautilus -w 2> /dev/null &
++ I Test (Init) Exec exec /bin/google-chrome 2>/dev/null &
++ I Test (Init) Exec exec /bin/system-config-printer-applet 2>/dev/null &
++ I Test (Init) Exec exec mate-screenshot 2> /dev/null &
++ I Test (Init) Exec exec autocutsel -selection PRIMARY -fork
++ I Test (Init) Exec exec autocutsel -selection CLIPBOARD -fork
 
 #keyboard shortcuts
 #

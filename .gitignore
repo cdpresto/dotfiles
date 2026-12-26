@@ -36,6 +36,9 @@
 .fsm-zMD9y9
 .fsm-zzxj6m
 .fvwm/
+!.fvwm/
+.fvwm/*
+!.fvwm/config
 .gEDA/
 .gitconfig
 .gkrellm2/
