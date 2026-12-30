@@ -1,0 +1,11 @@
+decorations none
+geometry 12x1+1800-15        # 1 row, 12 icons, bottom-left centered
+icon_size 20
+kludges force_icons_size
+max_geometry 1x12        # allow horizontal growth
+parent_bg true
+transparent false
+icon_gravity W
+grow_gravity W
+no_shrink false
+skip_taskbar true
