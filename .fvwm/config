@@ -679,17 +679,9 @@ DestroyModuleConfig RightPanel:*
 *RightPanel: (110x80, Swallow FvwmPager 'Module FvwmPager *', Frame 0)
 *RightPanel: (5x80, Frame 0)
 *RightPanel: (120x5, Frame 0)
-#Test (x stalonetray) *RightPanel: (120x20, Swallow(NoClose,UseOld) \
-    stalonetray 'Exec exec stalonetray --config \
-    "$HOME/.fvwm/stalonetrayrc "', Frame 0)
-Test (x stalonetray) Exec exec stalonetray --config "$HOME/.fvwm/stalonetrayrc"
-Test (x stalonetray) PipeRead 'echo "*RightPanel: (120x$(($[vp.height]-265)), \
+PipeRead 'echo "*RightPanel: (120x$(($[vp.height]-205)), \
     Top, Swallow FvwmIconMan \'Module FvwmIconMan\', Frame 0)"'
-#Test (!x stalonetray) PipeRead 'echo "*RightPanel: (120x$(($[vp.height]-205)),\
-    Top, Swallow FvwmIconMan \'Module FvwmIconMan\', Frame 0)"'
-*RightPanel: (120x65, Swallow DateTime 'Module FvwmScript FvwmScript-DateTime',\
-    Frame 0)
-#*RightPanel: (120x5, Frame 0)
+*RightPanel: (120x65, Swallow DateTime 'Module FvwmScript FvwmScript-DateTime', Frame 0)
 
 # FvwmPager
 #
@@ -763,9 +755,9 @@ Test (f $[FVWM_USERDIR]/local.config) Read $[FVWM_USERDIR]/local.config
 Function "InitFunction"
 # Module  "I"  FvwmBanner
 # Charles added this to make stalonetray standalone
-+ I Exec exec stalonetray --geometry 1x1-0-0 --grow-gravity E --gravity S --skip-taskbar --transparent --icon-gravity E --max-geometry 10x1 --kludges force_icons_size --icon-size 24
-+ I Wait stalonetray
-+ I WindowId (stalonetray) Move 50p 100p
+# + I Exec exec stalonetray --geometry 1x1-0-0 --grow-gravity E --gravity S --skip-taskbar --transparent --icon-gravity E --max-geometry 10x1 --kludges force_icons_size --icon-size 24
+# + I Wait stalonetray
+#+ I WindowId (stalonetray) Move 50p 100p
 EndFunction
 
 Added by Charles 
@@ -831,10 +823,10 @@ AddToFunc StartFunction
 + I Exec exec $HOME/.local/bin/start-if-not-running xeyes xeyes -fg blue -outline green -render -distance 
 + I Exec exec $HOME/.local/bin/start-if-not-running feh feh --bg-scale $HOME/DSC_6060.jpg 
 + I Exec exec $HOME/.local/bin/start-if-not-running firefox firefox 
-+ I Exec exec $HOME/.local/bin/start-if-not-running nm-applet nm-applet 
-+ I Exec exec $HOME/.local/bin/start-if-not-running pasystray pasystray 
 + I Exec exec $HOME/.local/bin/start-if-not-running dunst dunst 
-+ I Exec exec $HOME/.local/bin/start-if-not-running solaar solaar 2> /dev/null 
++ I Exec exec $HOME/.local/bin/start-if-not-running nm-applet '^nm-applet( |$)' nm-applet
++ I Exec exec $HOME/.local/bin/start-if-not-running pasystray '^pasystray( |$)' pasystray
++ I Exec exec $HOME/.local/bin/start-if-not-running solaar '^solaar( |$)' solaar
 + I Exec exec $HOME/.local/bin/start-if-not-running /bin/msedge /bin/msedge 2>/dev/null 
 + I Exec exec $HOME/.local/bin/start-if-not-running nautilus nautilus -w 2> /dev/null 
 + I Exec exec $HOME/.local/bin/start-if-not-running chrome /bin/google-chrome 2>/dev/null 
@@ -843,6 +835,7 @@ AddToFunc StartFunction
 + I Exec exec $HOME/.local/bin/start-if-not-running xscreensaver xscreensaver --no-splash 2> /dev/null 
 + I Exec exec $HOME/.local/bin/start-if-not-running autocutsel 'autocutsel -selection PRIMARY' autocutsel -selection PRIMARY -fork
 + I Exec exec $HOME/.local/bin/start-if-not-running autocutsel 'autocutsel -selection CLIPBOARD' autocutsel -selection CLIPBOARD -fork
++ I Exec exec $HOME/.local/bin/start-if-not-running stalonetray '^stalonetray( |$)' stalonetray --config "$HOME/.fvwm/stalonetrayrc"
 #keyboard shortcuts
 #
 #
