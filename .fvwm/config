@@ -822,14 +822,14 @@ AddToFunc StartFunction
 + I Exec exec $HOME/.local/bin/start-if-not-running gkrellm '^gkrellm( |$)' gkrellm 2> /dev/null 
 + I Exec exec $HOME/.local/bin/start-if-not-running xeyes '^xeyes( |$)' xeyes -fg blue -outline green -render -distance 
 + I Exec exec $HOME/.local/bin/start-if-not-running feh '^feh( |$)' feh --bg-scale $HOME/DSC_6060.jpg 
-+ I Exec exec $HOME/.local/bin/start-if-not-running firefox '^firefox( |$)' firefox 
++ I Exec exec $HOME/.local/bin/start-if-not-running firefox '^/snap/firefox/[0-9]+/usr/lib/firefox/firefox$' firefox
 + I Exec exec $HOME/.local/bin/start-if-not-running dunst '^dunst( |$)' dunst
 + I Exec exec $HOME/.local/bin/start-if-not-running nm-applet '^nm-applet( |$)' nm-applet
 + I Exec exec $HOME/.local/bin/start-if-not-running pasystray '^pasystray( |$)' pasystray
 + I Exec exec $HOME/.local/bin/start-if-not-running solaar '^solaar( |$)' solaar
 + I Exec exec $HOME/.local/bin/start-if-not-running /bin/msedge '^/bin/msedge( |$)' /bin/msedge 2>/dev/null 
 + I Exec exec $HOME/.local/bin/start-if-not-running nautilus '^nautilus( |$)' nautilus -w 2> /dev/null 
-+ I Exec exec $HOME/.local/bin/start-if-not-running chrome '^/bin/google-chrome( |$)' /bin/google-chrome 2>/dev/null 
++ I Exec exec $HOME/.local/bin/start-if-not-running chrome '^/opt/google/chrome/chrome$' /bin/google-chrome
 + I Exec exec $HOME/.local/bin/start-if-not-running /bin/system-config-printer-applet '^/bin/system-config-printer-applet( |$)' /bin/system-config-printer-applet  2>/dev/null 
 + I Exec exec $HOME/.local/bin/start-if-not-running mate-screenshot '^mate-screenshot( |$)' mate-screenshot 2> /dev/null 
 + I Exec exec $HOME/.local/bin/start-if-not-running xscreensaver '^xscreensaver( |$)' xscreensaver  --no-splash 2> /dev/null 
