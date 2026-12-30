@@ -826,20 +826,21 @@ AddToFunc StartFunction
 
 #check these applications before restarting them. 
 # Applications: launch ONLY on initial FVWM startup
-+ I Test (Init) Exec exec xterm -bg '#000000' -fg '#00FF00' &
-+ I Test (Init) Exec exec gkrellm 2> /dev/null &
-+ I Test (Init) Exec exec xeyes -fg blue -outline green -render -distance &
-+ I Test (Init) Exec exec feh --bg-scale $HOME/DSC_6060.jpg &
-+ I Test (Init) Exec exec firefox &
-+ I Test (Init) Exec exec nm-applet &
-+ I Test (Init) Exec exec pasystray &
-+ I Test (Init) Exec exec dunst &
-+ I Test (Init) Exec exec solaar 2> /dev/null &
-+ I Test (Init) Exec exec /bin/msedge 2>/dev/null &
-+ I Test (Init) Exec exec nautilus -w 2> /dev/null &
-+ I Test (Init) Exec exec /bin/google-chrome 2>/dev/null &
-+ I Test (Init) Exec exec /bin/system-config-printer-applet 2>/dev/null &
-+ I Test (Init) Exec exec mate-screenshot 2> /dev/null &
++ I Test (Init) Exec exec xterm -bg '#000000' -fg '#00FF00' 
++ I Test (Init) Exec exec gkrellm 2> /dev/null 
++ I Test (Init) Exec exec xeyes -fg blue -outline green -render -distance 
++ I Test (Init) Exec exec feh --bg-scale $HOME/DSC_6060.jpg 
++ I Test (Init) Exec exec firefox 
++ I Test (Init) Exec exec nm-applet 
++ I Test (Init) Exec exec pasystray 
++ I Test (Init) Exec exec dunst 
++ I Test (Init) Exec exec solaar 2> /dev/null 
++ I Test (Init) Exec exec /bin/msedge 2>/dev/null 
++ I Test (Init) Exec exec nautilus -w 2> /dev/null 
++ I Test (Init) Exec exec /bin/google-chrome 2>/dev/null 
++ I Test (Init) Exec exec /bin/system-config-printer-applet 2>/dev/null 
++ I Test (Init) Exec exec mate-screenshot 2> /dev/null 
++ I Test (Init) Exec exec xscreensaver --no-splash 2> /dev/null 
 + I Test (Init) Exec exec autocutsel -selection PRIMARY -fork
 + I Test (Init) Exec exec autocutsel -selection CLIPBOARD -fork
 
